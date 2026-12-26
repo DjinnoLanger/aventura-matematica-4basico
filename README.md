@@ -7,6 +7,7 @@ Juego interactivo de matemáticas para 4° básico, según el programa de Matem�
 - Prueba final de 24 preguntas (2 de cada isla).
 - Ayuda en cada ejercicio: una pista sobre cómo resolverlo, un repaso del tema con su ejemplo resuelto y la opción de ver la solución (si se mira la solución, esa pregunta no suma para la nota).
 - Animaciones y sonidos generados en el navegador (sin archivos externos).
+- Lectura en voz alta: botones «Escuchar» en el menú, las explicaciones, los ejemplos, las preguntas, las pistas y los resultados, y un botón «Voz» para la lectura automática. Usa la voz en español que trae el teléfono o computador (Web Speech API), sin costo.
 
 ## Nota (escala chilena 1,0 a 7,0, exigencia 65%)
 
