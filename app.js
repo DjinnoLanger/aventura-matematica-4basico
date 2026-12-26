@@ -169,24 +169,49 @@
           <div class="qrow"><div class="qmasc">${lula('feliz')}</div><h2 class="qtxt">${q.q}</h2></div>
           ${q.v ? `<div class="pizarra">${q.v}</div>` : ''}
           <div class="opts ${q.o.length === 3 ? 'tres' : ''}">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="let">${'ABCD'[k]}</span><span>${opcion(o)}</span></button>`).join('')}</div>
+          <div class="ayuda" id="ayuda"><span class="atit">¿Tienes dudas?</span>
+            <button class="ab" id="bPista">Pista</button><button class="ab" id="bTema">Repasar el tema</button><button class="ab" id="bSol">Ver cómo se resuelve</button></div>
+          <div class="apanel" id="apanel" hidden></div>
           <div class="fb" id="fb" hidden></div>
         </section>
       </main>`, '.opt');
     $('#salir').onclick = () => { S.click(); salirConfirmar(); };
     app.querySelectorAll('.opt').forEach(b => b.onclick = () => responder(+b.dataset.k, b));
+    const panel = $('#apanel'), mostrar = (cls, html) => { panel.hidden = false; panel.className = 'apanel ' + cls; panel.innerHTML = html; panel.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'nearest' }); };
+    $('#bPista').onclick = () => { S.estrella(); q.pista = true; mostrar('pista', `<div class="amasc">${lula('feliz')}</div><div><p class="apt">Pista de Lula</p><p>${q.h}</p></div>`); };
+    $('#bTema').onclick = () => { S.click(); repaso(q); };
+    $('#bSol').onclick = () => {
+      S.click();
+      if (Q.resp[Q.i] !== undefined || q.sol) return mostrar('sol', `<p class="apt">Así se resuelve</p><p>${q.e}</p>`);
+      mostrar('aviso', `<p class="apt">¿Seguro?</p><p>Si ves la solución, esta pregunta <b>no suma para la nota</b>. Primero puedes probar con la <b>pista</b> o <b>repasar el tema</b>.</p><div class="fila izq"><button class="big coral" id="siSol">Ver la solución</button><button class="big" id="noSol">Mejor lo intento</button></div>`);
+      $('#siSol').onclick = () => { S.paso(); q.sol = true; mostrar('sol', `<p class="apt">Así se resuelve</p><p>${q.e}</p><p class="anota">Ahora elige la respuesta correcta para seguir.</p>`); };
+      $('#noSol').onclick = () => { S.click(); panel.hidden = true; };
+    };
+  }
+  function repaso(q) {
+    const I = B.islas.find(x => x.id === q.isla), L = I.aprende[q.l];
+    const d = document.createElement('div'); d.className = 'modal';
+    d.innerHTML = `<div class="card rep" role="dialog" aria-label="Repaso del tema"><p class="eje">${I.titulo}</p><h2>${L.t}</h2><p>${L.p}</p>${L.v ? `<div class="pizarra">${L.v}</div>` : ''}
+      ${L.ej ? `<div class="ej todo"><h3>Ejemplo: ${L.ej.t}</h3><ol>${L.ej.pasos.map(p => `<li>${p}</li>`).join('')}</ol></div>` : ''}
+      <button class="big coral" id="volverQ">Volver a la pregunta</button></div>`;
+    document.body.appendChild(d);
+    const cerrar = () => { S.click(); d.remove(); };
+    d.querySelector('#volverQ').onclick = cerrar; d.onclick = e => { if (e.target === d) cerrar(); };
+    d.querySelector('#volverQ').focus({ preventScroll: true });
   }
   function responder(k, btn) {
     const Q = quiz, q = Q.preguntas[Q.i];
     if (Q.resp[Q.i] !== undefined) return;
-    const ok = k === q.a; Q.resp[Q.i] = k;
-    if (ok) { Q.buenas++; Q.racha++; } else Q.racha = 0;
+    const ok = k === q.a, cuenta = ok && !q.sol; Q.resp[Q.i] = k;
+    if (cuenta) { Q.buenas++; Q.racha++; } else Q.racha = 0;
+    $('#ayuda').hidden = true; $('#apanel').hidden = true;
     app.querySelectorAll('.opt').forEach((b, j) => { b.disabled = true; if (j === q.a) b.classList.add('bien'); else if (j === k) b.classList.add('mal'); });
     const m = app.querySelector('.qmasc'); m.innerHTML = lula(ok ? 'wow' : 'triste'); m.classList.add(ok ? 'salta' : 'baja');
     const frases = ok ? ['¡Correcto!', '¡Muy bien!', '¡Excelente!', '¡Bacán!', '¡Así se hace!'] : ['Casi. Mira cómo se hace:', 'No te preocupes, revisemos:', 'Ups. Así se calcula:'];
     const fb = $('#fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'si' : 'no');
     const ult = Q.i === Q.preguntas.length - 1;
-    fb.innerHTML = `<p class="fbt">${frases[Math.floor(Math.random() * frases.length)]}${ok && Q.racha >= 3 ? ` Racha de ${Q.racha}.` : ''}</p><p>${q.e}</p><button class="big ${ok ? 'verde' : 'coral'}" id="sig">${ult ? 'Ver mi nota' : 'Siguiente'}</button>`;
-    if (ok) { S.bien(); confeti(Q.racha >= 3 ? 40 : 22, btn); } else { S.mal(); sacudir($('#qcard')); }
+    fb.innerHTML = `<p class="fbt">${frases[Math.floor(Math.random() * frases.length)]}${cuenta && Q.racha >= 3 ? ` Racha de ${Q.racha}.` : ''}</p>${ok && q.sol ? '<p>Como miraste la solución, esta no suma para la nota. ¡En la próxima intenta primero con la pista!</p>' : ''}<p>${q.e}</p><button class="big ${ok ? 'verde' : 'coral'}" id="sig">${ult ? 'Ver mi nota' : 'Siguiente'}</button>`;
+    if (ok) { S.bien(); if (!q.sol) confeti(Q.racha >= 3 ? 40 : 22, btn); } else { S.mal(); sacudir($('#qcard')); }
     $('#sig').onclick = () => { S.click(); Q.i++; if (Q.i < Q.preguntas.length) pregunta(); else resultado(); };
     $('#sig').focus({ preventScroll: true });
     fb.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'nearest' });
@@ -209,7 +234,8 @@
     const msg = nota >= 6.5 ? '¡Increíble! Dominas este tema.' : nota >= 5.5 ? '¡Muy bien! Vas excelente.' : nota >= 4 ? '¡Aprobaste! Con un poco más de práctica llegas al 7.' : 'Repasa los ejemplos de la isla y vuelve a intentarlo. ¡Tú puedes!';
     const minimo = Math.ceil(n * B.EXIGENCIA - 1e-9);
     const escala = []; for (let k = n; k >= 0; k--) escala.push([k, B.nota(k, n)]);
-    const malas = Q.preguntas.map((q, i) => [q, Q.resp[i]]).filter(([q, r]) => r !== q.a);
+    const malas = Q.preguntas.map((q, i) => [q, Q.resp[i]]).filter(([q, r]) => r !== q.a || q.sol);
+    const conSol = Q.preguntas.filter(q => q.sol).length;
     pintar(`
       <header class="rbar ${nota >= 4 ? 'aprob' : 'reprob'}">
         <div class="top"><button class="lnk" id="mapa">← Mapa</button>${botonSonido()}</div>
@@ -222,11 +248,11 @@
         </div>
       </header>
       <main class="lecc">
-        <article class="card"><h2>Respondiste ${b} de ${n} correctas (${pct}%)</h2>
+        <article class="card"><h2>Respondiste ${b} de ${n} correctas (${pct}%)</h2>${conSol ? `<p>${conSol === 1 ? 'En 1 pregunta miraste la solución, así que no sumó' : `En ${conSol} preguntas miraste la solución, así que no sumaron`} para la nota.</p>` : ''}
           <p>Con <b>65% de exigencia</b>, necesitas <b>${minimo} correctas</b> (el 65% de ${n}) para sacar un <b>4,0</b>. ${pct >= 65 ? `Pasaste el 65%, así que tu nota va de 4,0 a 7,0: 4 + 3 · (${pct}% − 65%) : 35% = <b>${nt(nota)}</b>.` : `No llegaste al 65%, así que tu nota va de 1,0 a 4,0: 1 + 3 · ${pct}% : 65% = <b>${nt(nota)}</b>.`}</p>
           <details><summary>Ver la escala de notas de esta prueba</summary><div class="escala">${escala.map(([k, v]) => `<span class="${k === b ? 'yo' : ''} ${v >= 4 ? 'ap' : ''}"><b>${k}</b> correctas → ${nt(v)}</span>`).join('')}</div></details>
         </article>
-        ${malas.length ? `<article class="card"><h2>Revisa las que fallaste</h2>${malas.map(([q, r]) => `<div class="rev"><p class="rq">${q.q}</p>${q.v ? `<div class="pizarra mini">${q.v}</div>` : ''}<p>Tu respuesta: <span class="tag no">${opcion(q.o[r])}</span> · Correcta: <span class="tag si">${opcion(q.o[q.a])}</span></p><p class="re">${q.e}</p></div>`).join('')}</article>` : ''}
+        ${malas.length ? `<article class="card"><h2>Revisa estas preguntas</h2>${malas.map(([q, r]) => `<div class="rev"><p class="rq">${q.q}</p>${q.v ? `<div class="pizarra mini">${q.v}</div>` : ''}<p>${r === q.a ? 'Respondiste bien, con la solución a la vista' : `Tu respuesta: <span class="tag no">${opcion(q.o[r])}</span>`} · Correcta: <span class="tag si">${opcion(q.o[q.a])}</span></p><p class="re">${q.e}</p><p class="re"><b>Para la próxima:</b> ${q.h}</p></div>`).join('')}</article>` : ''}
         <div class="fila"><button class="big coral" id="otra">Jugar otra vez</button>${Q.id ? '<button class="big" id="repasar">Repasar la isla</button>' : ''}<button class="big amarillo" id="mapa2">Volver al mapa</button></div>
       </main>`, '#otra');
     const id = Q.id;
@@ -254,6 +280,7 @@
           <li>Desde el 65%: nota = 4 + 3 · (porcentaje − 65%) ÷ 35%. Así, 100% es un 7,0.</li>
           <li>La nota se redondea a un decimal.</li></ul>
           <div class="escala">${[[0, 20], [5, 20], [10, 20], [13, 20], [15, 20], [17, 20], [19, 20], [20, 20]].map(([k, n]) => `<span class="${B.nota(k, n) >= 4 ? 'ap' : ''}"><b>${k * 5}%</b> → ${nt(B.nota(k, n))}</span>`).join('')}</div>
+          <p>En cada pregunta hay tres ayudas: una <b>pista</b> sobre cómo resolver ese ejercicio, <b>repasar el tema</b> (abre la explicación con su ejemplo resuelto) y <b>ver cómo se resuelve</b>. La pista y el repaso no afectan la nota; si se mira la solución completa, esa pregunta no suma.</p>
           <p>Las estrellas de cada isla: 1 con nota 4,0 o más, 2 con 5,5 o más y 3 con 6,5 o más. El progreso se guarda en este navegador.</p></article>
         <article class="card"><h2>Contenidos del programa de Matemática de 4° básico (Mineduc)</h2>
           <p>Cada isla corresponde a los Objetivos de Aprendizaje (OA) de las Bases Curriculares:</p>

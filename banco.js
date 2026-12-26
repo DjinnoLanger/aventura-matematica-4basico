@@ -214,7 +214,7 @@
 
   /* 1. Números hasta 10.000 (OA 1) */
   isla({
-    id: 'numeros', eje: 'Números y operaciones', titulo: 'Números hasta 10.000', icono: '1.234', color: '#2346d8', oa: 'OA 1',
+    id: 'numeros', pistas: [["Arma una tabla con 4 casillas: UM, C, D y U. Escribe cada cantidad en su casilla, en ese orden, y lee el número de izquierda a derecha. Si una casilla tiene 0, igual escribe el 0.", 0], ["Fíjate en qué lugar está el dígito, contando desde la derecha: el último son las unidades (vale lo mismo), el penúltimo las decenas (por 10), luego las centenas (por 100) y el primero las unidades de mil (por 1.000).", 0], ["Todos empiezan igual en las unidades de mil. Mira el segundo dígito (las centenas) de cada número: gana el más grande. Si hay empate, mira el tercero (las decenas).", 1], ["Separa la frase en dos partes: lo que va antes de la palabra «mil» son las unidades de mil, y lo que va después es el resto. Si falta alguna parte, en ese lugar va un 0.", 2], ["Lee primero la parte de los miles y después el resto del número. Compara las opciones de a una y descarta las que cambian algún dígito.", 2], ["Cada sumando te dice el valor de un lugar: los miles van en UM, los cientos en C, las decenas en D y lo demás en U. Si falta un lugar, pon un 0.", 0]], eje: 'Números y operaciones', titulo: 'Números hasta 10.000', icono: '1.234', color: '#2346d8', oa: 'OA 1',
     aprende: [
       { t: 'El valor de cada dígito', p: `Un dígito vale distinto según el <b>lugar</b> donde está. En <b>4.682</b> el 4 está en las <b>unidades de mil</b> y vale 4.000; el 6 está en las <b>centenas</b> y vale 600; el 8 en las <b>decenas</b> vale 80, y el 2 en las <b>unidades</b> vale 2.`, v: tablaPos(4682),
         ej: { t: 'Descomponer 7.305', pasos: ['Pon cada dígito en su lugar: UM = 7, C = 3, D = 0, U = 5.', 'Multiplica cada uno por lo que vale su lugar: 7 · 1.000 = 7.000; 3 · 100 = 300; 0 · 10 = 0; 5 · 1 = 5.', 'Escribe la suma: <b>7.305 = 7.000 + 300 + 5</b>. El 0 no suma nada, pero guarda el lugar de las decenas.'] } },
@@ -249,7 +249,7 @@
   /* 2. Suma y resta (OA 2, 3, 7) */
   const ITEMS = [['un cuaderno', 1800], ['un jugo', 900], ['un lápiz', 600], ['una pelota', 4500], ['un libro', 6900], ['un helado', 1500], ['una mochila', 8500], ['unas láminas', 1200]];
   isla({
-    id: 'sumaresta', eje: 'Números y operaciones', titulo: 'Suma y resta', icono: '+ −', color: '#ff6b57', oa: 'OA 3 y OA 7',
+    id: 'sumaresta', pistas: [["Escribe un número debajo del otro, unidades bajo unidades. Suma columna por columna desde la derecha. Si una columna da 10 o más, anota la unidad y lleva 1 a la columna siguiente.", 0], ["Escribe el número mayor arriba con las columnas alineadas. Resta desde las unidades. Si arriba hay menos que abajo, pide prestado 1 a la columna de la izquierda: se convierte en 10.", 1], ["Pregúntate: ¿la persona gana o gasta dinero? Si compra algo, su dinero disminuye: al dinero que tenía le restas el precio.", 3], ["«En total» significa juntar las dos cantidades, o sea sumar. Puedes sumar primero los miles y después los cientos.", 3], ["Redondea cada número a la centena más cercana: mira las decenas; si son 50 o más, subes, y si no, bajas. Después suma los números redondeados.", 2], ["Cambia el primer número por el número «redondo» más cercano (por ejemplo 199 por 200). Suma con ese número y al final quita lo que le agregaste.", 2]], eje: 'Números y operaciones', titulo: 'Suma y resta', icono: '+ −', color: '#ff6b57', oa: 'OA 3 y OA 7',
     aprende: [
       { t: 'Sumar llevando (reserva)', p: 'Se suma por columnas, empezando por las <b>unidades</b>. Si una columna da 10 o más, escribes la unidad y <b>llevas 1</b> a la columna siguiente.', v: columna(478, 356, '+', 834, '1 1'),
         ej: { t: '478 + 356', pasos: ['Unidades: 8 + 6 = 14. Escribe 4 y llevas 1 decena.', 'Decenas: 7 + 5 + 1 = 13. Escribe 3 y llevas 1 centena.', 'Centenas: 4 + 3 + 1 = 8.', 'Resultado: <b>834</b>.'] } },
@@ -278,7 +278,7 @@
 
   /* 3. Multiplicación (OA 2, 4, 5) */
   isla({
-    id: 'multi', eje: 'Números y operaciones', titulo: 'Multiplicación', icono: '×', color: '#8a5cf6', oa: 'OA 2, OA 4 y OA 5',
+    id: 'multi', pistas: [["Si no recuerdas la tabla, suma el número varias veces o usa un truco: ·2 es el doble, ·4 el doble del doble, ·5 la mitad de ·10 y ·9 es ·10 menos una vez el número.", 0], ["Recuerda las reglas especiales: cualquier número por 0 da 0, y cualquier número por 1 da el mismo número.", 1], ["Descompón el número grande en centenas, decenas y unidades. Multiplica cada parte por el número de un dígito y después suma los tres resultados.", 2], ["Hay varios grupos iguales: multiplica la cantidad de grupos por lo que trae cada grupo.", 0], ["Recorre la tabla del número que aparece: ¿cuántas veces lo tienes que repetir para llegar al resultado? También puedes dividir el resultado por ese número.", 0], ["Todas las entradas cuestan lo mismo: multiplica el precio por la cantidad de entradas, o suma el precio esas veces.", 2]], eje: 'Números y operaciones', titulo: 'Multiplicación', icono: '×', color: '#8a5cf6', oa: 'OA 2, OA 4 y OA 5',
     aprende: [
       { t: 'Multiplicar es sumar veces iguales', p: '4 · 3 significa "4 veces 3": 3 + 3 + 3 + 3 = 12. En Chile el punto <b>·</b> se usa como signo de multiplicar. Trucos para las tablas: <b>·2</b> es el doble; <b>·4</b> es el doble del doble; <b>·5</b> es la mitad de ·10; <b>·9</b> es ·10 menos una vez el número.', v: grupo(12, 12),
         ej: { t: '7 · 9 con el truco del 10', pasos: ['7 · 10 = 70.', 'Como es ·9, le quito un 7: 70 − 7.', '<b>7 · 9 = 63</b>.'] } },
@@ -303,7 +303,7 @@
 
   /* 4. División (OA 2, 6) */
   isla({
-    id: 'divi', eje: 'Números y operaciones', titulo: 'División', icono: ':', color: '#1bb5a5', oa: 'OA 2 y OA 6',
+    id: 'divi', pistas: [["Busca en la tabla del divisor: ¿qué número multiplicado por el divisor da el número grande?", 0], ["Busca el múltiplo más grande del divisor que no se pase del número. Las veces que usaste son el cociente; lo que falta para llegar al número es el resto, y debe ser menor que el divisor.", 1], ["Repartir en partes iguales es dividir: divide el total por la cantidad de grupos. Puedes hacer el reparto con dibujos, de uno en uno.", 0], ["La división deshace la multiplicación: mira la multiplicación que te dan y busca en ella el número que falta.", 0], ["Separa el número en decenas y unidades (por ejemplo, 36 = 30 + 6). Divide cada parte por separado y suma los resultados.", 2], ["Dividir por 1 es repartir todo en un solo grupo: ese grupo se queda con todo.", 0]], eje: 'Números y operaciones', titulo: 'División', icono: ':', color: '#1bb5a5', oa: 'OA 2 y OA 6',
     aprende: [
       { t: 'Dividir es repartir en partes iguales', p: '12 : 3 significa repartir 12 en 3 grupos iguales. Cada grupo recibe 4. En Chile se usa el signo <b>:</b> para dividir. Dividir y multiplicar son operaciones inversas: si 3 · 4 = 12, entonces 12 : 3 = 4.', v: grupo(12, 4),
         ej: { t: '56 : 8', pasos: ['Pregúntate: ¿qué número por 8 da 56?', 'Recorre la tabla del 8: 8, 16, 24, 32, 40, 48, <b>56</b>... ¡7 veces!', 'Entonces <b>56 : 8 = 7</b>.'] } },
@@ -330,7 +330,7 @@
   const DEN = [2, 3, 4, 5, 6, 8, 10, 12];
   const fr = (a, b) => `${a}/${b}`;
   isla({
-    id: 'frac', eje: 'Números y operaciones', titulo: 'Fracciones', icono: '½', color: '#ffb020', oa: 'OA 8, OA 9 y OA 10',
+    id: 'frac', pistas: [["Cuenta primero cuántas partes iguales hay en total: ese es el número de abajo (denominador). Después cuenta las pintadas: ese es el número de arriba (numerador).", 0], ["Todas tienen el mismo número de abajo, así que las partes son del mismo tamaño. Gana la que tiene más partes: la del número de arriba más grande.", 2], ["Todas tienen el mismo número de arriba. Piensa en una pizza: si la divides en menos partes, cada parte es más grande. Gana la del número de abajo más chico.", 2], ["Mira los denominadores de las opciones y busca por qué número hay que multiplicar el denominador de la fracción para llegar a ese. Multiplica también el numerador por ese mismo número.", 2], ["Si los números de abajo son iguales, ese número no cambia. Solo suma o resta los números de arriba.", 3], ["Un entero tiene tantas partes como dice el denominador. Para pasar a número mixto, divide el numerador por el denominador: el cociente son los enteros y el resto, las partes que sobran. Para volver a fracción, multiplica los enteros por el denominador y suma el numerador.", 4], ["Primero divide la cantidad por el número de abajo para saber cuánto vale una parte. Después multiplica por el número de arriba.", 1]], eje: 'Números y operaciones', titulo: 'Fracciones', icono: '½', color: '#ffb020', oa: 'OA 8, OA 9 y OA 10',
     aprende: [
       { t: '¿Qué es una fracción?', p: `Una fracción es una parte de un entero que se dividió en <b>partes iguales</b>. El número de abajo, el <b>denominador</b>, dice en cuántas partes se dividió. El de arriba, el <b>numerador</b>, dice cuántas partes tomamos. Aquí hay ${F(3, 8)} pintado.`, v: pie(8, 3),
         ej: { t: 'Leer una fracción', pasos: [`La pizza está dividida en 8 partes iguales: denominador 8.`, `Hay 3 partes pintadas: numerador 3.`, `Se escribe ${F(3, 8)} y se lee <b>"tres octavos"</b>.`] } },
@@ -366,7 +366,7 @@
 
   /* 6. Decimales (OA 11, 12) */
   isla({
-    id: 'deci', eje: 'Números y operaciones', titulo: 'Decimales', icono: '0,5', color: '#e0457b', oa: 'OA 11 y OA 12',
+    id: 'deci', pistas: [["La cuadrícula tiene 100 cuadritos y cada columna llena son 10. Cuenta los pintados: esa cantidad son centésimos y se escribe con dos cifras después de la coma (por ejemplo, 35 cuadritos son 0,35).", 0], ["Los décimos (de 10 partes) tienen una cifra después de la coma; los centésimos (de 100 partes) tienen dos cifras después de la coma.", 0], ["Agrega un cero a los números que tienen una sola cifra después de la coma, para que todos tengan dos. Después compáralos como números normales.", 1], ["Escribe un número debajo del otro con las comas alineadas. Completa con un 0 si falta una cifra y suma como siempre, desde la derecha.", 2], ["Escribe un número debajo del otro con las comas alineadas. Resta desde la derecha y pide prestado si hace falta.", 2], ["«Cuánto suman» significa sumar. Alinea las comas y completa con ceros antes de sumar.", 2]], eje: 'Números y operaciones', titulo: 'Decimales', icono: '0,5', color: '#e0457b', oa: 'OA 11 y OA 12',
     aprende: [
       { t: 'Décimos y centésimos', p: `Si un entero se divide en 10 partes, cada una es un <b>décimo</b>: ${F(1, 10)} = 0,1. Si se divide en 100, cada una es un <b>centésimo</b>: ${F(1, 100)} = 0,01. La coma separa los enteros de las partes. Aquí hay 35 cuadritos pintados de 100: <b>0,35</b>.`, v: grilla100(35),
         ej: { t: '¿Qué número es 0,35?', pasos: ['El 0 está en los enteros: no hay ningún entero completo.', 'El 3 está en los décimos: 3 columnas de 10.', 'El 5 está en los centésimos: 5 cuadritos más.', `0,35 = ${F(35, 100)} = <b>treinta y cinco centésimos</b>.`] } },
@@ -392,7 +392,7 @@
 
   /* 7. Patrones y ecuaciones (OA 13, 14) */
   isla({
-    id: 'alge', eje: 'Patrones y álgebra', titulo: 'Patrones y ecuaciones', icono: 'x', color: '#0ea5e9', oa: 'OA 13 y OA 14',
+    id: 'alge', pistas: [["Resta un número al siguiente para saber cuánto aumenta cada vez. Suma ese mismo salto al último número.", 0], ["Calcula cuánto disminuye de un número al siguiente. Resta ese mismo salto al último número.", 0], ["Mira cada columna: ¿qué le pasó al número de arriba para convertirse en el de abajo? Prueba sumando o multiplicando, y revisa que la regla sirva para todas las columnas.", 0], ["Usa la operación inversa: si a x le sumaron un número, para encontrar x resta ese número al resultado.", 1], ["Usa la operación inversa: si a x le restaron un número, para encontrar x suma ese número al resultado.", 1], ["Piensa: ¿cuánto le tengo que quitar al primer número para que quede el resultado? Calcula la diferencia entre los dos números.", 1], ["Primero resuelve como si fuera un signo =. Después piensa: si es «menor que», sirven los números más chicos; si es «mayor que», los más grandes. Puedes probar cada opción poniéndola en lugar de x.", 2]], eje: 'Patrones y álgebra', titulo: 'Patrones y ecuaciones', icono: 'x', color: '#0ea5e9', oa: 'OA 13 y OA 14',
     aprende: [
       { t: 'Patrones', p: 'Un patrón es una regla que se repite. Para descubrirla, mira cuánto cambia de un número al siguiente. En una tabla, busca qué operación transforma cada número de entrada en su salida.',
         v: '<table class="tpos"><tr><th>Entrada</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Salida</th><td>3</td><td>6</td><td>9</td><td>12</td></tr></table>',
@@ -424,7 +424,7 @@
   const VISTAS = { cilindro: { arriba: 'Círculo', frente: 'Rectángulo' }, cono: { arriba: 'Círculo', frente: 'Triángulo' }, cubo: { arriba: 'Cuadrado', frente: 'Cuadrado' }, esfera: { arriba: 'Círculo', frente: 'Círculo' }, 'pirámide': { arriba: 'Cuadrado', frente: 'Triángulo' } };
   function ponerObjs() { const used = new Set(), out = []; for (const t of OBJS) { let c, f; do { c = R(0, 4); f = R(1, 5); } while (used.has(c + ',' + f)); used.add(c + ',' + f); out.push({ t, c, f }); } return out; }
   isla({
-    id: 'geo1', eje: 'Geometría', titulo: 'Mapas y cuerpos', icono: '▲', color: '#22a35a', oa: 'OA 15 y OA 16',
+    id: 'geo1', pistas: [["Desde el objeto, baja la vista hasta las letras de abajo: esa es la columna. Después mira a la izquierda el número de su fila. Se escribe primero la letra y después el número.", 0], ["Busca la letra abajo y sube por esa columna hasta el número de la fila. Mira qué dibujo hay en esa casilla.", 0], ["Compara las letras de las columnas: las que van más adelante en el abecedario (A, B, C, D, E) están más a la derecha.", 0], ["Imagina que te subes arriba del cuerpo y miras hacia abajo, o que lo miras de frente a la altura de tus ojos. ¿Qué silueta ves?", 1], ["Todas las caras de una caja con forma de prisma rectangular son rectángulos. Mires desde donde mires de frente, ves una de esas caras.", 1]], eje: 'Geometría', titulo: 'Mapas y cuerpos', icono: '▲', color: '#22a35a', oa: 'OA 15 y OA 16',
     aprende: [
       { t: 'Ubicar objetos en un mapa', p: 'En un mapa cuadriculado cada casilla tiene una <b>letra</b> (la columna) y un <b>número</b> (la fila). Primero buscas la letra abajo y después subes hasta el número. También podemos decir dónde está algo comparándolo con otro: a la derecha, a la izquierda, arriba o abajo.', v: mapa([{ t: 'casa', c: 1, f: 3 }, { t: 'árbol', c: 3, f: 1 }, { t: 'estrella', c: 4, f: 5 }]),
         ej: { t: '¿Dónde está la casa?', pasos: ['Baja la vista desde la casa hasta las letras: está sobre la <b>B</b>.', 'Mira la fila a la izquierda: es la <b>3</b>.', 'La casa está en la casilla <b>B3</b>.'] } },
@@ -447,7 +447,7 @@
 
   /* 9. Simetría, movimientos y ángulos (OA 17, 18, 19) */
   isla({
-    id: 'geo2', eje: 'Geometría', titulo: 'Simetría y ángulos', icono: '∠', color: '#f97316', oa: 'OA 17, OA 18 y OA 19',
+    id: 'geo2', pistas: [["Imagina que doblas cada letra por la mitad, de arriba hacia abajo o de lado a lado. Si las dos mitades calzan exacto, la letra tiene eje de simetría.", 0], ["Imagina todas las formas de doblar la figura para que las dos mitades calcen: de arriba a abajo, de lado a lado y en diagonal. Cuenta cuántas formas sirven.", 0], ["Compara las dos figuras: si está igual y solo se movió, es traslación; si quedó al revés, como en un espejo, es reflexión; si quedó girada o acostada, es rotación.", 1], ["El lado azul está sobre el 0. Sigue el lado rojo hasta los números y léelos contando desde ese 0, de derecha a izquierda.", 2], ["Compara el ángulo con la esquina de un cuaderno, que mide 90°: si es más cerrado es agudo, si es igual es recto y si es más abierto es obtuso.", 2]], eje: 'Geometría', titulo: 'Simetría y ángulos', icono: '∠', color: '#f97316', oa: 'OA 17, OA 18 y OA 19',
     aprende: [
       { t: 'Simetría', p: 'Una figura es <b>simétrica</b> si una línea, el <b>eje de simetría</b>, la divide en dos mitades iguales que calzan perfecto al doblarla, como un espejo. El cuadrado tiene 4 ejes, el rectángulo 2, el triángulo equilátero 3 y el círculo infinitos.',
         ej: { t: '¿La letra A es simétrica?', pasos: ['Imagina una línea vertical por el medio de la A.', 'Si doblas por ahí, el lado izquierdo calza con el derecho.', '<b>Sí, la A tiene un eje de simetría vertical</b>.'] } },
@@ -475,7 +475,7 @@
   const MESES = [['enero', 31], ['marzo', 31], ['abril', 30], ['mayo', 31], ['junio', 30], ['julio', 31], ['agosto', 31], ['septiembre', 30], ['octubre', 31], ['noviembre', 30], ['diciembre', 31]];
   const hh = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
   isla({
-    id: 'tiempo', eje: 'Medición', titulo: 'El tiempo', icono: '◷', color: '#2346d8', oa: 'OA 20 y OA 21',
+    id: 'tiempo', pistas: [["Primero mira la aguja corta (roja): marca la hora. Después mira la aguja larga (azul): multiplica por 5 el número al que apunta y tendrás los minutos.", 0], ["Las horas p. m. son de la tarde y la noche: en formato de 24 horas se les suma 12. Los minutos no cambian.", 1], ["Si la hora es mayor que 12, réstale 12 y obtienes la hora p. m. Los minutos no cambian.", 1], ["Recuerda: 1 hora = 60 minutos, 1 minuto = 60 segundos, 1 semana = 7 días y 1 año = 12 meses. Multiplica la cantidad por su equivalencia.", 2], ["Usa el truco de los nudillos: cierra el puño y cuenta los meses tocando nudillo, hueco, nudillo... Los que caen en un nudillo tienen 31 días y los del hueco 30, menos febrero.", 2], ["Suma la duración a la hora de inicio. Cada 60 minutos son 1 hora más.", 2]], eje: 'Medición', titulo: 'El tiempo', icono: '◷', color: '#2346d8', oa: 'OA 20 y OA 21',
     aprende: [
       { t: 'Leer el reloj', p: 'La aguja <b>corta</b> (roja) marca las <b>horas</b> y la <b>larga</b> (azul) los <b>minutos</b>. Cada número del reloj equivale a <b>5 minutos</b> para la aguja larga: el 1 son 5 minutos, el 2 son 10, el 3 son 15...', v: reloj(3, 25),
         ej: { t: '¿Qué hora marca este reloj?', pasos: ['La aguja corta pasó el 3 y no llega al 4: son las <b>3</b> y algo.', 'La aguja larga está en el 5: 5 · 5 = <b>25 minutos</b>.', 'Son las <b>3:25</b>.'] } },
@@ -505,7 +505,7 @@
 
   /* 11. Longitud, área y volumen (OA 22, 23, 24) */
   isla({
-    id: 'medidas', eje: 'Medición', titulo: 'Longitud, área y volumen', icono: 'cm', color: '#1bb5a5', oa: 'OA 22, OA 23 y OA 24',
+    id: 'medidas', pistas: [["1 metro tiene 100 centímetros: multiplica los metros por 100.", 0], ["Para pasar a centímetros, multiplica los metros por 100 y suma los centímetros. Para pasar a metros y centímetros, cada 100 cm forman 1 m y lo que sobra son los centímetros.", 0], ["Cuenta los cuadritos de una fila y cuántas filas hay, y multiplica esos dos números. No confundas el área (los cuadritos de adentro) con el perímetro (el borde).", 1], ["El área de un rectángulo es largo · ancho. La respuesta va en unidades cuadradas (cm² o m²).", 1], ["Cuenta los cubos de la capa de abajo (largo · ancho). Después cuenta cuántas capas hay hacia arriba y multiplica. Recuerda que hay cubos escondidos atrás.", 2]], eje: 'Medición', titulo: 'Longitud, área y volumen', icono: 'cm', color: '#1bb5a5', oa: 'OA 22, OA 23 y OA 24',
     aprende: [
       { t: 'Metros y centímetros', p: '<b>1 metro = 100 centímetros</b>. Para pasar de metros a centímetros multiplicas por 100. Para pasar de centímetros a metros, cada 100 cm forman 1 m.',
         ej: { t: '¿Cuánto es 250 cm en metros?', pasos: ['Cada 100 cm forman 1 metro.', '250 cm = 200 cm + 50 cm.', '200 cm son 2 m. Quedan 50 cm.', '<b>250 cm = 2 m y 50 cm</b>.'] } },
@@ -531,7 +531,7 @@
   /* 12. Datos y probabilidades (OA 25, 26, 27) */
   const FRUTAS = ['Manzana', 'Plátano', 'Frutilla', 'Uva', 'Pera', 'Durazno'];
   isla({
-    id: 'datos', eje: 'Datos y probabilidades', titulo: 'Gráficos y azar', icono: '▮▮', color: '#e0457b', oa: 'OA 25, OA 26 y OA 27',
+    id: 'datos', pistas: [["Cada grupo cruzado tiene 5 palitos. Cuenta de 5 en 5 los grupos y después suma los palitos sueltos.", 0], ["Para saber cuántos hay, sigue con el dedo el techo de la barra hasta los números de la izquierda. Para «en total», suma todas las barras; para «cuántos más», resta las dos barras.", 1], ["Mira la clave: dice cuánto vale cada estrella. Cuenta las estrellas de la fila y multiplica por ese valor.", 1], ["Compara cuántas bolitas hay de cada color. Es más probable sacar el color que tiene más bolitas.", 2], ["Piensa: ¿pasa siempre (seguro), puede pasar (posible) o no pasa nunca (imposible)? Recuerda que un dado común tiene los números del 1 al 6.", 2], ["Cada lanzamiento da cara o sello. Las veces que no salió cara, salió sello: resta las caras al total de lanzamientos.", 2]], eje: 'Datos y probabilidades', titulo: 'Gráficos y azar', icono: '▮▮', color: '#e0457b', oa: 'OA 25, OA 26 y OA 27',
     aprende: [
       { t: 'Encuestas y tablas de conteo', p: 'En una encuesta le hacemos la misma pregunta a varias personas y anotamos cada respuesta con un <b>palito</b>. Los palitos se agrupan de 5 en 5: cuatro paraditos y el quinto los cruza. Así se cuentan rápido.', v: palitos(13),
         ej: { t: '¿Cuántos palitos hay?', pasos: ['Hay 2 grupos completos de 5: 5 + 5 = 10.', 'Sobran 3 palitos sueltos.', '10 + 3 = <b>13</b>.'] } },
@@ -569,9 +569,9 @@
   /* ---------- generar preguntas ---------- */
   function pregunta(isla, gi) {
     for (let t = 0; t < 60; t++) {
-      const g = gi === undefined ? P(isla.gen) : isla.gen[gi];
-      const q = g();
-      if (q && q.a >= 0 && q.o.length >= 3) { q.isla = isla.id; return q; }
+      const k = gi === undefined ? Math.floor(Math.random() * isla.gen.length) : gi;
+      const q = isla.gen[k]();
+      if (q && q.a >= 0 && q.o.length >= 3) { q.isla = isla.id; q.h = isla.pistas[k][0]; q.l = isla.pistas[k][1]; return q; }
     }
     throw new Error('No se pudo generar en ' + isla.id);
   }

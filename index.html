@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aventura matemática 4° básico</title>
-<meta name="claude:search" content="Juego educativo de matemáticas para 4° básico según el programa del Mineduc de Chile. Doce islas con explicaciones, ejemplos paso a paso, preguntas con animaciones y sonidos, y nota en escala de 1,0 a 7,0 con 65% de exigencia. Mapa de islas de colores con una mascota amarilla, estrellas y prueba final.">
+<meta name="claude:search" content="Juego educativo de matemáticas para 4° básico según el programa del Mineduc de Chile. Doce islas con explicaciones, ejemplos paso a paso, preguntas con pistas, repaso del tema y solución, animaciones y sonidos, y nota en escala de 1,0 a 7,0 con 65% de exigencia. Mapa de islas de colores con una mascota amarilla, estrellas y prueba final.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -130,6 +130,18 @@ details summary{cursor:pointer;font-weight:800;color:var(--bg);min-height:44px;d
 .nota-p{color:var(--soft);font-size:15px}
 .modal{position:fixed;inset:0;background:rgba(10,15,40,.55);display:grid;place-items:center;padding:16px;z-index:20}
 .modal .card{max-width:420px;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.5,1) both}
+.ayuda{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.atit{font-weight:800;color:var(--soft);margin-inline-end:4px}
+.ab{font-weight:800;border-radius:999px;padding:9px 16px;min-height:44px;background:light-dark(#fff6d6,#3a3a6a);border:2px solid var(--sun)}
+.ab:hover{background:var(--sun);color:#3a2a00}
+.apanel{margin-top:12px;border-radius:18px;padding:14px 16px;animation:entra .35s ease both}
+.apanel.pista{display:flex;gap:12px;align-items:flex-start;background:light-dark(#fff8dc,#2a3470)}
+.apanel.aviso{background:light-dark(#fff1e6,#45283a)}.apanel.sol{background:light-dark(#e9f1ff,#24327a)}
+.apanel p{margin:.2em 0 .5em}.apt{font:800 20px/1.2 "Baloo 2",sans-serif}.anota{color:var(--soft);font-weight:700}
+.amasc{flex:none;width:56px}.amasc .lula{width:56px;animation:salta .6s ease}
+.fila.izq{justify-content:flex-start}
+.modal{overflow-y:auto}.modal .card.rep{max-width:720px;text-align:start;max-height:92vh;overflow-y:auto}
+.ej.todo li{display:list-item}
 .conf{position:fixed;width:10px;height:14px;z-index:50;pointer-events:none;margin:-5px 0 0 -5px}
 
 @keyframes flota{50%{transform:translateY(-10px) rotate(-2deg)}}
