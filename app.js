@@ -68,20 +68,38 @@
     return t;
   }
   function callar() { if (VOZ_OK) { try { speechSynthesis.cancel(); } catch (e) { } } if (vozBtn) { vozBtn.classList.remove('hablando'); vozBtn.querySelector('.vt').textContent = 'Escuchar'; vozBtn = null; } }
+  let vozDesbloq = false, vozFunciona = false, avisoVisto = false;
+  function desbloquearVoz() { // Android exige que la primera lectura nazca de un toque
+    if (!VOZ_OK || vozDesbloq) return; vozDesbloq = true;
+    try { if (!vozSel) vozSel = elegirVoz(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = vozSel ? vozSel.lang : 'es-CL'; if (vozSel) u.voice = vozSel; speechSynthesis.speak(u); } catch (e) { }
+  }
+  addEventListener('pointerdown', desbloquearVoz, { capture: true }); addEventListener('click', desbloquearVoz, { capture: true });
+  function avisoVoz() {
+    if (avisoVisto || document.querySelector('.avisovoz')) return; avisoVisto = true;
+    const d = document.createElement('div'); d.className = 'avisovoz'; d.setAttribute('role', 'alert');
+    d.innerHTML = `<p><b>No se escucha la voz aquí.</b> Algunas apps no dejan que las páginas lean en voz alta. Abre el juego en <b>Chrome</b> u otro navegador, sube el volumen y revisa que el teléfono no esté en silencio.</p><button class="big amarillo">Entendido</button>`;
+    d.querySelector('button').onclick = () => d.remove();
+    document.body.appendChild(d);
+  }
   function hablar(texto, btn) {
-    if (!VOZ_OK || !texto) return;
+    if (!texto) return;
+    if (!VOZ_OK) { if (btn) avisoVoz(); return; }
     callar();
+    if (!vozSel) vozSel = elegirVoz();
+    try { speechSynthesis.resume(); } catch (e) { }
     const partes = texto.match(/[^.!?]+[.!?]*/g) || [texto];
     if (btn) { vozBtn = btn; btn.classList.add('hablando'); btn.querySelector('.vt').textContent = 'Detener'; }
     partes.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.trim());
-      if (vozSel) u.voice = vozSel; u.lang = vozSel ? vozSel.lang : 'es-CL'; u.rate = 0.95; u.pitch = 1.05;
+      if (vozSel) u.voice = vozSel; u.lang = vozSel ? vozSel.lang : 'es-CL'; u.rate = 0.95; u.pitch = 1.05; u.volume = 1;
+      if (i === 0) u.onstart = () => { vozFunciona = true; const a = document.querySelector('.avisovoz'); if (a) a.remove(); };
       if (i === partes.length - 1) u.onend = u.onerror = () => { if (vozBtn === btn && btn) { btn.classList.remove('hablando'); btn.querySelector('.vt').textContent = 'Escuchar'; vozBtn = null; } };
       speechSynthesis.speak(u);
     });
+    if (btn && !vozFunciona) setTimeout(() => { if (!vozFunciona && !speechSynthesis.speaking) { if (vozBtn === btn) callar(); avisoVoz(); } }, 3500);
   }
   const ICO_VOZ = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const bVoz = (de, extra) => VOZ_OK ? `<button class="voz ${extra || ''}" data-de="${de}" aria-label="Escuchar en voz alta">${ICO_VOZ}<span class="vt">Escuchar</span></button>` : '';
+  const bVoz = (de, extra) => true ? `<button class="voz ${extra || ''}" data-de="${de}" aria-label="Escuchar en voz alta">${ICO_VOZ}<span class="vt">Escuchar</span></button>` : '';
   function textoDe(el) {
     const c = el.cloneNode(true);
     c.querySelectorAll('button, .voz, .pizarra, svg, table, .fila, .opts, .ayuda, details').forEach(x => x.remove());
@@ -89,7 +107,7 @@
   }
   function enlazarVoz(raiz) {
     (raiz || document).querySelectorAll('.voz').forEach(b => b.onclick = ev => {
-      ev.stopPropagation(); A();
+      ev.stopPropagation(); A(); desbloquearVoz();
       if (vozBtn === b) { callar(); return; }
       const de = b.dataset.de;
       let txt = '';
