@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aventura matemática 4° básico</title>
+<meta name="claude:search" content="Juego educativo de matemáticas para 4° básico según el programa del Mineduc de Chile. Doce islas con explicaciones, ejemplos paso a paso, preguntas con animaciones y sonidos, y nota en escala de 1,0 a 7,0 con 65% de exigencia. Mapa de islas de colores con una mascota amarilla, estrellas y prueba final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2346d8,#101c52);--card:light-dark(#ffffff,#1b2867);--ink:light-dark(#1c2340,#f2f4ff);--soft:light-dark(#5b6386,#b9c2ec);--line:light-dark(#dfe4f5,#33418a);--sun:#ffc928;--coral:#ff6b57;--teal:#1bb5a5;--ok:#16a34a;--bad:#e11d48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800}
+h2{font-size:clamp(22px,4vw,27px);font-weight:800}
+h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:12px 16px 0;flex-wrap:wrap}
+.lnk,.snd{color:#fff;font-weight:800;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);min-height:44px}
+.snd{margin-inline-start:auto}
+.top .lnk:first-child:not(#papas){margin-inline-end:auto}
+.big{font-weight:800;font-size:18px;padding:14px 24px;border-radius:18px;min-height:56px;background:var(--line);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.amarillo{background:var(--sun);color:#3a2a00}.coral{background:var(--coral);color:#fff}.verde{background:var(--ok);color:#fff}
+.chip{display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 14px}
+
+/* inicio */
+.hero{color:#fff;padding-bottom:20px}
+.heroin{max-width:1100px;margin:0 auto;padding:12px 16px 8px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.sub{font-size:19px;max-width:30em;margin:.2em 0 1em;color:#e6ebff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cont{margin:.9em 0 0;color:#e6ebff}
+.hmasc{position:relative;display:flex;flex-direction:column;align-items:center}
+.hmasc .lula{width:min(260px,60vw);animation:flota 3s ease-in-out infinite}
+.globo{background:#fff;color:#1c2340;border-radius:18px;padding:12px 16px;font-weight:800;max-width:280px;text-align:center;position:relative;margin-top:-6px}
+.globo:before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+.mapa{background:var(--card);border-radius:28px 28px 0 0;padding:22px 16px 40px;min-height:50vh}
+.mapa section{max-width:1100px;margin:0 auto 22px}
+.mapa h2{color:var(--soft);font-size:18px;font-family:Nunito,sans-serif;margin:0 0 10px}
+.islas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.isla{display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);border:3px solid var(--c);border-radius:22px;padding:12px 14px;min-height:84px;box-shadow:0 5px 0 var(--c);transition:transform .12s}
+.isla:hover{transform:translateY(-3px)}
+.isla:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
+.ico{flex:none;width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 19px/1 "Baloo 2",sans-serif;letter-spacing:-.5px}
+.ico.grande{width:76px;height:76px;font-size:26px;background:rgba(255,255,255,.22)}
+.it{flex:1;display:flex;flex-direction:column}.it b{font-size:18px;line-height:1.2}.it small,.ip small{color:var(--soft);font-size:14px}
+.ip{display:flex;flex-direction:column;align-items:end;gap:2px;flex:none}
+.st{color:light-dark(#d6dbea,#3d4a8f);font-size:20px;line-height:1}.st.on{color:var(--sun);text-shadow:0 1px 0 #c98a00}
+
+/* isla */
+.ibar,.qbar{background:var(--c);color:#fff;padding-bottom:18px}
+.ihead{max-width:900px;margin:0 auto;padding:14px 16px 0;display:flex;gap:16px;align-items:center}
+.eje{margin:0;opacity:.9;font-weight:700}
+.lecc{max-width:900px;margin:0 auto;padding:18px 14px 50px;display:grid;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.card p{margin:.3em 0 .8em}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.5,1) both}
+.pizarra{background:#fff;color:#1c2340;border:3px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;overflow-x:auto}
+.pizarra .vis{max-width:100%;height:auto;max-height:260px;width:auto}
+.pizarra.mini .vis{max-height:150px}
+.ej{background:light-dark(#fff8dc,#2a3470);border-radius:18px;padding:14px 16px;margin-top:8px}
+.ej ol{margin:.2em 0 .6em;padding-inline-start:1.4em}
+.ej li{display:none;margin:.35em 0}
+.ej li.ver{display:list-item;animation:entra .35s ease both}
+.paso{background:var(--sun);color:#3a2a00;font-weight:800;border-radius:14px;padding:10px 16px;min-height:44px;box-shadow:0 4px 0 #d59f00}
+.paso.ok{background:var(--teal);color:#fff;box-shadow:0 4px 0 #0e8277}
+.fin{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.hmasc.chica .lula{width:140px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.92em;margin:0 .12em;font-weight:800}
+.fr i{font-style:normal;padding:0 .18em}.fr i:first-child{border-bottom:2.5px solid currentColor}
+.tpos{border-collapse:collapse;font:800 22px/1 "Baloo 2",sans-serif;color:#1c2340}
+.tpos th,.tpos td{border:2.5px solid #1c2340;padding:8px 14px;text-align:center}
+.tpos th{background:#e9edff;font-size:16px}
+.colop{display:inline-grid;text-align:end;font:800 30px/1.2 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;color:#1c2340;padding:4px 12px}
+.colop .lleva{font-size:16px;color:var(--coral);letter-spacing:6px}
+.colop .raya{border-top:3px solid #1c2340;margin-top:2px}
+
+/* preguntas */
+.prog{max-width:900px;margin:12px auto 0;height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;width:calc(100% - 32px)}
+.prog div{height:100%;background:var(--sun);border-radius:999px;transition:width .5s}
+.qc{max-width:900px;margin:8px auto 0;padding:0 16px;font-weight:700}
+.qn{font-weight:800}
+.qmain{max-width:900px;margin:0 auto;padding:16px 14px 50px}
+.qrow{display:flex;gap:12px;align-items:center}
+.qmasc{flex:none;width:72px}.qmasc .lula{width:72px}
+.qmasc.salta .lula{animation:salta .6s ease}.qmasc.baja .lula{animation:baja .6s ease}
+.qtxt{font:800 clamp(20px,4.2vw,26px)/1.3 Nunito,sans-serif;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.opts.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.opts,.opts.tres{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;background:light-dark(#f1f4ff,#24327a);border:3px solid var(--line);border-radius:18px;padding:12px 14px;min-height:62px;font-size:20px;font-weight:800;transition:transform .1s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--bg)}
+.opt .let{flex:none;width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:16px;color:var(--soft)}
+.opt.bien{background:#dcfce7;border-color:var(--ok);color:#14532d;animation:pulso .5s ease}
+.opt.mal{background:#ffe4e6;border-color:var(--bad);color:#881337}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;border-radius:18px;padding:14px 16px;animation:entra .35s ease both}
+.fb.si{background:light-dark(#e8fbef,#173d33)}.fb.no{background:light-dark(#fff1e6,#45283a)}
+.fbt{font:800 22px/1.2 "Baloo 2",sans-serif;margin:0 0 .3em}
+.fb.si .fbt{color:var(--ok)}.fb.no .fbt{color:light-dark(#c2410c,#ffb38a)}
+.fb .big{margin-top:4px}
+
+/* resultado */
+.rbar{color:#fff;padding-bottom:18px}
+.rbar{background:var(--bg)}
+.rin{max-width:900px;margin:0 auto;padding:10px 16px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rmasc .lula{width:140px;animation:flota 3s ease-in-out infinite}
+.nota{font:800 clamp(80px,18vw,120px)/1 "Baloo 2",sans-serif;margin:0;color:var(--sun);text-shadow:0 5px 0 rgba(0,0,0,.2)}
+.reprob .nota{color:#ffd0c7}
+.rst .st{font-size:34px}
+.rmsg{font-size:19px;font-weight:700;margin:.3em 0 0}
+.escala{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.escala span{background:light-dark(#ffe4e6,#45283a);border-radius:12px;padding:6px 10px;font-size:15px}
+.escala span.ap{background:light-dark(#dcfce7,#173d33)}
+.escala span.yo{outline:3px solid var(--bg);font-weight:800}
+details summary{cursor:pointer;font-weight:800;color:var(--bg);min-height:44px;display:flex;align-items:center}
+:root[data-theme=dark] details summary{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) details summary{color:var(--sun)}}
+.rev{border-top:2px solid var(--line);padding-top:12px;margin-top:12px}
+.rq{font-weight:800}
+.tag{display:inline-block;border-radius:10px;padding:2px 10px;font-weight:800}
+.tag.si{background:#dcfce7;color:#14532d}.tag.no{background:#ffe4e6;color:#881337}
+.re{color:var(--soft)}
+.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tabla p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+.tabla span{color:var(--soft)}
+.nota-p{color:var(--soft);font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(10,15,40,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{max-width:420px;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.5,1) both}
+.conf{position:fixed;width:10px;height:14px;z-index:50;pointer-events:none;margin:-5px 0 0 -5px}
+
+@keyframes flota{50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes salta{30%{transform:translateY(-18px) rotate(-8deg)}60%{transform:translateY(0) rotate(5deg)}}
+@keyframes baja{30%{transform:translateY(6px) scaleY(.9)}}
+@keyframes pulso{40%{transform:scale(1.05)}}
+@media(max-width:700px){.heroin{grid-template-columns:minmax(0,1fr)}.hmasc .lula{width:170px}.hero .hmasc{order:-1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.ej li.ver{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><p style="color:#fff;text-align:center;padding:40px">Cargando la aventura…</p></div>
+<script src="banco.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

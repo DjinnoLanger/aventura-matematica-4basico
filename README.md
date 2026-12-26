@@ -1,0 +1,20 @@
+# Aventura matemática 4° básico
+
+Juego interactivo de matemáticas para 4° básico, según el programa de Matemática del Mineduc (Chile).
+
+- 12 islas, una por cada grupo de Objetivos de Aprendizaje (OA 1 a OA 27): números hasta 10.000, suma y resta, multiplicación, división, fracciones, decimales, patrones y ecuaciones, mapas y cuerpos, simetría y ángulos, el tiempo, longitud/área/volumen, y gráficos y azar.
+- Cada isla tiene explicaciones, ejemplos paso a paso y una práctica de 8 preguntas que cambian en cada intento.
+- Prueba final de 24 preguntas (2 de cada isla).
+- Animaciones y sonidos generados en el navegador (sin archivos externos).
+
+## Nota (escala chilena 1,0 a 7,0, exigencia 65%)
+
+- Bajo el 65% de respuestas correctas: nota = 1 + 3 · (porcentaje ÷ 65%)
+- Desde el 65%: nota = 4 + 3 · (porcentaje − 65%) ÷ 35%
+- 65% = 4,0 y 100% = 7,0. Se redondea a un decimal.
+
+## Archivos
+
+- `index.html`: página y estilos
+- `banco.js`: contenidos, preguntas y cálculo de la nota
+- `app.js`: pantallas, sonidos y animaciones
